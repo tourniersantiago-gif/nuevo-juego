@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>El código de los Doce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: grupo de WhatsApp de la parroquia: el Padre en pánico, con humor, cercano
+   IDEA: el celular es el chat del grupo de Acción Católica; los juegos pasan afuera
+   PICTURE: la llamada entrante y el chat mismo son la pantalla
+   COLOUR and TYPE: azul María Auxiliadora + blanco + amarillo de aviso; Anton para títulos, DM Sans para el chat
+   LAYOUT: una columna tipo teléfono; en compu, el teléfono centrado */
+:root{color-scheme:light dark;--blue:#1d4e89;--blue2:#2a6bbf;--bg:light-dark(#e9eef5,#0e141c);--chat:light-dark(#dfe7f1,#111a24);--me:light-dark(#d3e6ff,#1f3b5e);--them:light-dark(#fff,#1b2632);--ink:light-dark(#141a22,#e8eef6);--muted:light-dark(#5d6b7c,#93a3b6);--warn:#f4c542;--red:#c0392b;--ok:#1e8449}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,sans-serif;overflow:hidden}
+.app{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--chat);position:relative;box-shadow:0 0 60px #0003}
+.strip>span:first-child{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:380px){#clockl{font-size:12px}}
+@media(min-width:700px){.app{height:min(100dvh - 32px,920px);margin-top:16px;border-radius:28px;overflow:hidden;border:10px solid #111}}
+h1{font:400 clamp(34px,9vw,48px)/1 Anton,Impact,sans-serif;margin:0;letter-spacing:.5px;text-wrap:balance}
+button{font:inherit}
+.btn{appearance:none;border:0;background:var(--blue);color:#fff;font-weight:700;padding:14px 20px;border-radius:999px;min-height:48px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--muted)}
+input{font:16px "DM Sans",sans-serif}
+
+.wave{display:flex;gap:4px;justify-content:center;align-items:center;height:30px;margin-top:10px}.wave i{width:5px;border-radius:3px;background:#fff;animation:wv .9s ease-in-out infinite}.wave i:nth-child(odd){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
+@keyframes wv{0%,100%{height:6px}50%{height:28px}}
+.ring.talk::before,.ring.talk::after{animation-duration:1.2s;border-color:#2ecc7188}
+.ring.open svg .mouth{d:path("M24 34q6 7 12 0q-6 3-12 0z")}
+.callskip{color:#fff!important;border-color:#fff6!important;margin-top:10px}
+.splash{position:absolute;inset:0;z-index:40;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(circle at 50% 40%,#16365f,#05101f 75%);animation:sp .6s both}
+.splash.out{animation:spo .6s both}@keyframes sp{from{opacity:0}}@keyframes spo{to{opacity:0;transform:scale(1.05)}}
+.splash small{letter-spacing:.2em;font-size:11px;opacity:.75}.splash h1{font-size:clamp(46px,13vw,64px);margin:10px 0;animation:tin 1.2s .3s both}.splash p{opacity:.8;animation:tin 1s .9s both}
+@keyframes tin{from{opacity:0;letter-spacing:.3em;filter:blur(6px)}}
+.conf{display:inline-block;margin-top:18px;border:3px solid #e74c3c;color:#e74c3c;font:400 22px Anton,Impact,sans-serif;letter-spacing:.2em;padding:2px 12px;transform:rotate(-6deg);animation:stamp .4s cubic-bezier(.3,1.6,.6,1) 1.6s both}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-14deg)}}
+.rank{background:#fff;color:#141a22;border-radius:14px;padding:10px 12px;margin:10px 0;text-align:center}.rank span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5d6b7c}.rank b{display:block;font:400 28px/1.05 Anton,Impact,sans-serif;color:var(--blue)}.rank small{color:#5d6b7c}
+.hide{display:none!important}
+
+/* setup */
+.setup{flex:1;overflow:auto;padding:28px 22px;background:linear-gradient(170deg,var(--blue),#0c2544);color:#fff}
+.setup .badge{display:inline-block;background:#fff2;border:1px solid #fff4;padding:4px 12px;border-radius:999px;font-size:13px;margin-bottom:14px}
+.setup p{color:#dce7f5}
+.setup label{display:block;font-weight:700;margin-top:14px;font-size:14px}
+.setup input{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:0;background:#fff;color:#141a22;min-height:48px}
+.setup .btn{background:var(--warn);color:#141a22;margin-top:22px;width:100%;font-size:18px}
+.setup small{display:block;margin-top:14px;color:#b8c9de}
+
+/* llamada */
+.call{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:60px 24px 50px;color:#fff;background:radial-gradient(circle at 50% 30%,#2a6bbf,#0b1f3a 70%)}
+.call .who{text-align:center}.call .who small{display:block;opacity:.8;font-size:15px;margin-top:6px}
+.call .who b{display:block;font:400 34px/1.1 Anton,Impact,sans-serif;margin-top:18px}
+.ring{width:150px;height:150px;border-radius:50%;position:relative;margin:0 auto}
+.ring::before,.ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid #fff5;animation:ripple 1.8s infinite}
+.ring::after{animation-delay:.9s}
+@keyframes ripple{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.ring svg{width:100%;height:100%;border-radius:50%}
+.calbtns{display:flex;gap:70px}
+.cb{appearance:none;border:0;width:74px;height:74px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px #0006}
+.cb svg{width:34px;height:34px;fill:#fff}
+.cb.no{background:#e74c3c}.cb.yes{background:#2ecc71;animation:wig 1.2s infinite}
+@keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(14deg)}90%{transform:rotate(-8deg)}}
+.cb+span{display:block;text-align:center;margin-top:8px;font-size:14px}
+.caps{min-height:140px;text-align:center;font:500 20px/1.35 "DM Sans",sans-serif;max-width:340px;text-wrap:balance}
+.caps p{margin:0;animation:capin .5s both}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ctime{font-variant-numeric:tabular-nums;opacity:.85;margin-top:8px}
+.ended{font:400 26px Anton,Impact,sans-serif;opacity:.9}
+
+/* chat */
+.head{display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+.head .av{width:42px;height:42px;border-radius:50%;flex:none;background:#fff}
+.head .nm{flex:1;line-height:1.2}.head .nm b{display:block;font-size:17px}.head .nm small{opacity:.85;font-size:13px}
+.ib{appearance:none;background:transparent;border:0;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.ib svg{width:22px;height:22px;fill:currentColor}
+.strip{display:flex;white-space:nowrap;align-items:center;gap:10px;justify-content:space-between;background:#0f2f57;color:#fff;padding:7px 14px;font-size:14px}
+.strip .t{font:400 20px Anton,Impact,sans-serif;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.strip .t.low{color:var(--warn)}.strip .t.over{color:#ff8a7a}
+.pills{display:flex;gap:3px}.pills i{width:12px;height:12px;border-radius:3px;background:#fff3}.pills i.on{background:var(--warn)}.pills i.cur{background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.4}}
+.msgs{flex:1;overflow-y:auto;padding:14px 10px 8px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(color-mix(in srgb,var(--blue) 12%,transparent) 1px,transparent 1.5px);background-size:22px 22px}
+.day{align-self:center;background:var(--them);color:var(--muted);font-size:12px;padding:4px 10px;border-radius:8px;margin:6px 0}
+.b{max-width:84%;padding:8px 11px 6px;border-radius:14px;box-shadow:0 1px 1px #0002;animation:pop .25s both;position:relative;word-wrap:break-word}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.b.p{background:var(--them);align-self:flex-start;border-top-left-radius:4px}
+.b.u{background:var(--me);align-self:flex-end;border-top-right-radius:4px}
+.b.s{align-self:center;background:var(--warn);color:#141a22;font-weight:700;font-size:14px;border-radius:10px;text-align:center}
+.b.task{border-left:4px solid var(--blue2)}
+.b .ts{display:block;text-align:right;font-size:11px;color:var(--muted);margin-top:2px}
+.b.u .ts::after{content:" ✓✓";color:#34b7f1}
+.b.bad{background:color-mix(in srgb,var(--red) 18%,var(--me))}
+.b b.who{display:block;color:var(--blue2);font-size:13px}
+.b .big{display:block;font:400 26px Anton,Impact,sans-serif;letter-spacing:.5px;margin:2px 0}
+.typing{align-self:flex-start;background:var(--them);border-radius:14px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-5px);opacity:.5}}
+.chips{display:flex;gap:8px;padding:6px 10px 0;overflow-x:auto}
+.chip{appearance:none;border:1px solid color-mix(in srgb,var(--blue) 40%,transparent);background:var(--them);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;min-height:38px;cursor:pointer;white-space:nowrap}
+.chip[disabled]{opacity:.45}
+.bar{display:flex;gap:8px;padding:8px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.bar input{flex:1;border:0;border-radius:999px;padding:12px 16px;background:var(--them);color:var(--ink);min-height:48px;outline:none}
+.bar input:focus-visible{box-shadow:0 0 0 2px var(--blue2)}
+.send{appearance:none;border:0;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.send svg{width:22px;height:22px;fill:#fff}
+
+/* final */
+.fin{background:linear-gradient(170deg,var(--blue),#0c2544);color:#fff;border-radius:16px;padding:18px;align-self:stretch;margin:8px 4px;animation:pop .4s both}
+.fin h2{font:400 28px/1.05 Anton,Impact,sans-serif;margin:0 0 6px}
+.fin ol{padding-left:20px;margin:8px 0}.fin li{margin:4px 0}
+.fin .stat{display:flex;gap:10px;margin:10px 0}.fin .stat div{flex:1;background:#fff2;border-radius:12px;padding:8px;text-align:center}.fin .stat b{display:block;font:400 26px Anton,Impact,sans-serif}
+
+/* guardián */
+.modal{position:absolute;inset:0;z-index:30;background:#000a;display:grid;place-items:center;padding:20px}
+.sheet{background:var(--them);color:var(--ink);border-radius:18px;padding:20px;width:100%;max-width:400px}
+.sheet h2{font:400 26px Anton,Impact,sans-serif;margin:0 0 10px}
+.sheet .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sheet .btn{padding:10px 14px;min-height:44px;font-size:14px}
+.sheet input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--muted);background:transparent;color:var(--ink);margin-top:6px}
+.sheet table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.sheet td{border-bottom:1px solid #8883;padding:4px 2px}
+.err{color:var(--red);font-weight:700;min-height:1.4em;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.ring::before,.ring::after,.cb.yes,.pills i.cur,.typing i{animation:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <section class="setup" id="setup">
+    <span class="badge">Acción Católica · Parroquia María Auxiliadora</span>
+    <h1>El código de los Doce</h1>
+    <p>Un juego para hacer en la parroquia. Los desafíos se juegan afuera, con papel, Biblia y el cuerpo. Este celular es el chat con el Padre: ahí les van a llegar las instrucciones y ahí mandan los resultados.</p>
+    <label>Nombre del Padre (como lo llaman los chicos)<input id="fP" maxlength="28" value="Padre Alejandro"></label>
+    <label>Nombre del equipo<input id="fT" maxlength="24" placeholder="Ej.: Los de la última fila"></label>
+    <label>Duración del juego (minutos)<input id="fM" inputmode="numeric" maxlength="3" value="120"></label>
+    <label>Clave del coordinador (4 números)<input id="fK" inputmode="numeric" maxlength="4" value="1212"></label>
+    <button class="btn" id="start" type="button">Empezar</button>
+    <small>Primero imprimí y armá el kit. Cuando estén todos listos, tocá «Empezar»: el Padre los va a llamar.</small>
+  </section>
+
+  <section class="call hide" id="call" aria-live="polite">
+    <div class="who"><div class="ring" id="ring"></div><b id="cName">Padre</b><small id="cSub">Llamada entrante…</small><div class="ctime hide" id="ctime">00:00</div><div class="wave hide" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="caps" id="caps"></div>
+    <div id="cBtns"></div>
+  </section>
+
+  <section class="hide" id="chat" style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <header class="head">
+      <div class="av" id="hav"></div>
+      <div class="nm"><b id="hName">Acción Católica 🙏</b><small id="hSub">Padre, vos</small></div>
+      <button class="ib" id="gbtn" type="button" aria-label="Panel del coordinador"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.66 8.48a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.61.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.48 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button>
+    </header>
+    <div class="strip"><span><span class="t" id="clock">2:00:00</span> <span id="clockl">para que llegue el Obispo</span></span><span class="pills" id="pills"></span></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips"><button class="chip" id="hint" type="button">💡 Pedir pista (3)</button><button class="chip" id="again" type="button">🔁 ¿Qué teníamos que hacer?</button></div>
+    <form class="bar" id="form" autocomplete="off"><input id="inp" placeholder="Escribí la respuesta…" aria-label="Respuesta"><button class="send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></form>
+  </section>
+  <div class="modal hide" id="modal"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='doce-chat-v2';
+let st={P:'Padre Alejandro',calls:{},T:'',min:120,pin:'1212',stage:-1,log:[],started:null,pausedAt:null,pausedMs:0,pen:0,hints:3,usedHint:{},done:null,warn:{},wrong:0};
+try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const P=()=>st.P||'Padre Alejandro';const T=()=>st.T||'equipo';
+const fill=t=>t.replace(/\{P\}/g,P()).replace(/\{T\}/g,T());
+
+/* ===== guion ===== */
+const CALL=["¿Hola? ¿Chicos? ¡Gracias a Dios que atendieron!","Escuchen, tengo un problema GRANDE.","Me llegó del Vaticano el «Archivo de los Doce» para la reunión de hoy…","…y me quedé dormido con el mate en la mano.","Se volcó todo. Las pistas quedaron desparramadas por toda la parroquia.","Si el Obispo llega y no está armado, me manda a dar catequesis de primera comunión hasta el 2040.","Se me corta… les escribo por el grupo. ¡No me fallen!"];
+const S=[
+{n:"Los nombres perdidos",m:["Bueno, {T}, arrancamos 🙏","En la mesa del salón hay 17 tarjetas con nombres. Algunos son de los Doce y otros no (el mate no perdona).","Separen a los 12 Apóstoles, denlos vuelta y ordénenlos como aparecen en *Mateo 10, 2-4*. Las letras de atrás forman una frase.","Mándenme la frase 👇"],a:["SIGANHUELLAS"],h:"Marcos y Lucas escribieron sobre Jesús, pero no fueron de los Doce. La lista de Mateo 10 arranca con Pedro y termina con Judas Iscariote.",ok:"¡ESA! 👏 Ahora sigan las huellas. No son de mate, lo juro."},
+{n:"Las huellas",m:["En el piso hay un camino de 8 huellas. Cada una dice algo de alguien.","Ojo: algunas son FALSAS. Debajo de cada huella hay un número, pero solo valen los de las falsas, en el orden del camino.","Mándenme el código de 3 números 🔢"],a:["472"],h:"Las falsas son de gente que NO fue de los Doce: un médico, el que escribió el Evangelio más corto y el primer mártir.",ok:"¡Clic! Candado abierto 🔓 Sigamos."},
+{n:"La pesca escondida",m:["Les cuento: cuando se volcó el mate, se escaparon los peces 🐟 (son de papel, tranqui).","Están escondidos por TODO el salón: debajo de sillas, atrás de los cuadros, donde se les ocurra.","Junten SOLO los peces con el nombre de uno de los Doce y sumen sus números. ¿Cuánto da?"],a:["153"],h:"Son 20 peces, pero solo 12 son de los Doce. Si les da un número raro, revisen si se coló Nicodemo, Lázaro o Zaqueo 👀",ok:"¡153! Igualito que en Juan 21,11. La red no se rompió, y ustedes tampoco 💪"},
+{n:"El Evangelio cifrado",m:["Siguiente: pídanle al coordinador la *hoja cifrada* 📜","Para descifrarla necesitan la tabla de sustitución. Está escondida debajo de alguna silla del salón.","Mándenme la PRIMERA palabra que descifren."],a:["ENVIARLOS"],h:"Cada número es una letra: A=1, B=2, C=3… El 5 es la E y el 14 es la N.",ok:"Exacto: «para *enviarlos* a predicar» (Mc 3,14). Busquen Marcos 3 en la Biblia y lean el separador… lo vamos a necesitar en un rato 😉"},
+{n:"Emojis del Evangelio",m:["El monaguillo me dijo que «el Evangelio en emojis se entiende mejor» 🙄","Pídanle al coordinador la hoja de emojis. Elijan la escena correcta en cada una.","Las letras de las respuestas forman una palabra. Mándenmela."],a:["MISION"],h:"La primera es Pedro caminando sobre el agua (M). La última, con fuego y paloma, es Pentecostés (N).",ok:"MISIÓN. Me encanta. Anótenla en el corazón (y en un papelito) ❤️"},
+{n:"El traidor y el reemplazo",m:["¿Se acuerdan del separador de Marcos 3? «Uno de ellos ya no está».","En la mesa hay 3 sobres. Abran UNO SOLO: el de quien ocupó el lugar vacío. La respuesta está en *Hechos 1, 15-26*.","Mándenme lo que les pide el sobre. Y si el sobre les dice que escriban otra cosa… escríbanla con honestidad 😇"],a:["120"],pen:"PERDON",h:"En Hechos 1,26 dice sobre quién cayó la suerte. El número está en Hechos 1,15.",ok:"¡120! Muy bien. Y GUARDEN la fichita con la S que vino en el sobre, que la van a necesitar al final."},
+{n:"Tormenta en el lago",m:["Ahora una física, que el Obispo dice que Acción Católica es *acción* 💪","Busquen la manta: es la barca en plena tormenta (Mc 4, 35-41).","Todos arriba. Tienen que darla vuelta del otro lado SIN que nadie toque el piso. Si alguien pisa afuera, se hunde la barca y arrancan de nuevo.","Cuando lo logren, abran el sobre y mándenme la palabra."],a:["CALMA"],h:"Tip de ingeniería pastoral: doblen una esquina, pasen todos a esa parte y vayan dando vuelta de a poco.",ok:"Calma. Justo lo que necesito yo 😮‍💨 Sigamos."},
+{n:"Mímica de los Doce",m:["Mímica. Sí, mímica. Nadie habla 🤐","Agarren las 7 tarjetas de mímica. Uno lee en silencio y actúa; los demás adivinan.","Cuando aciertan, despliegan la tarjeta y anotan la letra. Van en orden, de la 1 a la 7.","Mándenme la palabra de 7 letras."],a:["GALILEA"],h:"Es el lugar donde Jesús llamó a los primeros pescadores, al norte de Israel.",ok:"¡GALILEA! Ahí empezó todo. Qué talento actoral, eh 🎭"},
+{n:"Búsqueda en la parroquia",m:["Ahora salimos del salón. Las últimas hojas se me volaron hasta el templo (no pregunten) 🌬️","Primer acertijo: *«Acá empieza la vida cristiana, y siempre hay agua.»*","En cada lugar van a encontrar una letra y el acertijo siguiente. Son 5 lugares.","Por favor, caminen y en silencio adentro del templo 🙏 Cuando tengan las 5 letras, mándenme la palabra."],a:["MARIA"],h:"Primer lugar: la pila bautismal. Después: el sagrario, la imagen de María Auxiliadora, el confesionario y la secretaría.",ok:"MARÍA. Nuestra Auxiliadora dando una mano, claramente 💙"},
+{n:"La misión",m:["En la pared del salón hay un mapa con 12 sobrecitos. Todavía NO los abran ✋","Primero respóndanme: ¿para qué fueron llamados?","Está en *Mateo 28,19*: «Vayan y hagan que todos los pueblos sean mis ______»."],a:["DISCIPULOS"],h:"Son 10 letras. Es lo que eran los Doce antes de ser Apóstoles.",ok:"¡Eso! Ahora sí: abran los 12 sobrecitos y anoten qué dice cada uno. Los van a necesitar en la última prueba 📌"},
+{n:"El rompecabezas del Cenáculo",m:["Casi llegamos. Pídanle al coordinador el sobre con el rompecabezas 🧩","Son 12 piezas: es la sala donde se reunían los Apóstoles.","Ármenlo y mándenme la palabra que aparece."],a:["CENACULO"],h:"Arranquen por el título de arriba y la mesa del medio. La palabra grande está abajo.",ok:"Cenáculo. Ahí esperaron al Espíritu Santo. Ustedes esperen la última 🔥"},
+{n:"El código de los Doce",m:["ÚLTIMA PRUEBA 🚨","Pídanle al coordinador la tabla de letras. Atrás dice: *«No todos los números son nombres. Algunos son posiciones.»*","Usen lo que decían los sobrecitos del mapa y la fichita de Matías.","Mándenme la palabra que abre el archivo."],a:["APOSTOLES"],h:"El sobre de Andrés decía 1º: ¿qué letra tiene Andrés en la tabla? Y el 9º es el lugar de Judas, que ocupó Matías: la fichita S.",ok:""}];
+const CALLS={
+3:["¡Chicos! ¿Me escuchan? Estoy en la sacristía.","Mientras secaba los papeles encontré algo raro…","Uno de los expedientes tiene una hoja escrita toda en números. Parece un código.","Dicen que en el Vaticano usan claves para los archivos importantes. Bueno, no sé si el Vaticano, pero alguien.","Se la dejé al coordinador. Descífrenla. ¡Vamos que van bárbaro!"],
+6:["Malas noticias. Me escribió el Obispo.","Dice que viene antes porque quiere «ver cómo trabaja la juventud de Acción Católica».","O sea… ustedes. No me hagan quedar mal 🙏","Y otra cosa: el sacristán jura que vio papeles volando hacia el templo. Con este viento… estén atentos.","Ahora necesito que se pongan las pilas con algo físico. Les mando por el chat."],
+9:["¡Los vi pasar por el templo! Muy respetuosos, casi lloro.","Escuchen bien: encontré la última página del archivo.","Dice que el código final se arma con los sobrecitos del mapa… y con una ficha que ya tienen.","¿Guardaron la fichita del sobre de Matías? Díganme que sí.","Faltan tres. Último esfuerzo, equipo."],
+12:["¿¿LO ABRIERON?? ¡No lo puedo creer!","Justo entró el Obispo. Vio el archivo completo… y se rió.","Me contó que en el seminario él volcó un café sobre unas actas importantísimas.","Y me dijo algo que me quedó: Jesús nunca eligió a los perfectos. Eligió a los que dijeron que sí.","Pedro, Tomás, Mateo… y hoy ustedes.","Vengan al salón. Hay facturas. ¡Gracias, chicos!"]};
+const WRONG=["Mmm, no 🤔","Nop. ¿Seguro que no se les mezcló Bernabé?","No es eso. Pero los quiero igual 🙏","Frío, frío…","Casi… bah, no sé si casi. Pero no.","No. El Obispo ya está en la ruta, eh 😬"];
+const FINAL=["Les dejo por escrito lo que les quería decir 👇","Pero les cuento algo: mientras ordenaba los expedientes me di cuenta de que ninguno de los Doce era perfecto.","Pedro negó. Tomás dudó. Judas traicionó. Los demás salieron corriendo cuando las cosas se pusieron feas.","Y aun así, Jesús los eligió y los envió. A ustedes también ❤️","Vengan al salón que hacemos la ronda final. Y traigan el mate. Lleno, por favor."];
+
+/* ===== avatar ===== */
+const FACE=`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#f4c542"/><path d="M8 62c2-14 11-19 22-19s20 5 22 19z" fill="#1d2430"/><path d="M26 43h8v6h-8z" fill="#fff"/><circle cx="30" cy="27" r="14" fill="#f1c9a5"/><path d="M16 24q0-14 14-14t14 14q-6-6-14-5t-14 5z" fill="#5a3a22"/><circle cx="24.5" cy="28" r="4.6" fill="none" stroke="#222" stroke-width="2"/><circle cx="35.5" cy="28" r="4.6" fill="none" stroke="#222" stroke-width="2"/><path d="M29 28h2" stroke="#222" stroke-width="2"/><path class="mouth" d="M25 35q5 4 10 0" stroke="#7a4a2a" stroke-width="2" fill="#7a4a2a" stroke-linecap="round"/></svg>`;
+$('#hav').innerHTML=FACE;
+
+/* ===== sonido ===== */
+let ac;const A=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();return ac}catch(e){return null}};
+const beep=(f,d=.12,type='sine',v=.12,delay=0)=>{const a=A();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02);};
+const pop=()=>{beep(880,.08);beep(1320,.1,'sine',.08,.06)};const good=()=>{[523,659,784,1047].forEach((f,i)=>beep(f,.18,'triangle',.12,i*.09))};const bad=()=>{beep(220,.18,'square',.06);beep(165,.25,'square',.06,.14)};
+let ringT=null;const ring=on=>{clearInterval(ringT);if(!on)return;const r=()=>{[0,.2,.4,.6].forEach(d=>{beep(440,.15,'sine',.12,d);beep(480,.15,'sine',.08,d)})};r();ringT=setInterval(r,2200);};
+
+/* ===== reloj ===== */
+const left=()=>st.started?st.min*60-Math.floor(((st.done||st.pausedAt||Date.now())-st.started-st.pausedMs)/1000)-st.pen:st.min*60;
+const fmt=s=>{const a=Math.abs(s),h=Math.floor(a/3600),m=Math.floor(a%3600/60),x=a%60;return (s<0?'+':'')+(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+function tick(){const l=left(),c=$('#clock');if(!c)return;c.textContent=(st.pausedAt&&!st.done?'⏸ ':'')+fmt(l);c.classList.toggle('low',l<=600&&l>0);c.classList.toggle('over',l<=0);
+ $('#clockl').textContent=st.done?'tiempo final':st.pausedAt?'reloj en pausa':l<=0?'de tiempo extra':'para que llegue el Obispo';
+ if(st.started&&!st.done&&!st.pausedAt&&st.stage>=0){[[600,'Chicos, me avisan que el Obispo salió para acá. Quedan 10 minutos 😰'],[300,'¡5 minutos! Ya veo el auto del Obispo 🚗💨'],[0,'Llegó el Obispo 😱 Lo estoy entreteniendo con facturas. ¡Sigan, que todavía podemos!']].forEach(([s,t])=>{if(l<=s&&!st.warn[s]){st.warn[s]=1;save();say([t]);}});}}
+setInterval(tick,500);
+
+/* ===== chat ===== */
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const md=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+function bubble(m){const d=document.createElement('div');
+ if(m.f==='fin'){d.className='fin';d.innerHTML=finalCard();return d;}
+ d.className='b '+m.f+(m.k?' '+m.k:'');d.innerHTML=(m.f==='p'&&m.who?`<b class="who">${esc(m.who)}</b>`:'')+md(fill(m.t))+(m.f==='s'?'':`<span class="ts">${m.ts||''}</span>`);return d;}
+function add(m,anim=true){m.ts=m.ts||now();st.log.push(m);save();const el=bubble(m);if(!anim)el.style.animation='none';$('#msgs').append(el);scroll();}
+const scroll=()=>{const b=$('#msgs');b.scrollTop=b.scrollHeight;};
+let q=Promise.resolve(),aq=Promise.resolve(),busy=0;
+function say(lines,opts={}){busy++;lockInput();st.pend=(st.pend||[]).concat(lines.map(t=>({t,k:opts.k||''})));save();q=q.then(async()=>{for(const t of lines){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';$('#msgs').append(ty);scroll();$('#hSub').textContent=P()+' está escribiendo…';
+  await new Promise(r=>setTimeout(r,Math.min(2200,500+fill(t).length*22)));ty.remove();if(st.pend&&st.pend.length)st.pend.shift();add({f:'p',t,k:opts.k});pop();}
+  $('#hSub').textContent=P()+', vos';busy--;lockInput();});return q;}
+function lockInput(){const i=$('#inp');if(i)i.placeholder=busy?P()+' está escribiendo…':'Escribí la respuesta…';}
+function sys(t){add({f:'s',t});}
+function pills(){$('#pills').innerHTML=S.map((_,i)=>`<i class="${i<st.stage||st.done?'on':i===st.stage?'cur':''}"></i>`).join('');}
+function hintBtn(){const b=$('#hint');b.textContent=`💡 Pedir pista (${st.hints})`;b.disabled=!st.hints||st.done||st.stage<0||!!st.usedHint[st.stage];}
+
+function startStage(i){st.stage=i;st.adv=null;save();pills();hintBtn();sys(`Prueba ${i+1} de 12 · ${S[i].n}`);say(S[i].m,{k:'task'});}
+function answer(raw){if(!norm(raw))return;add({f:'u',t:raw});st.inbox=raw;save();aq=aq.then(()=>q).then(()=>process()).catch(()=>{});}
+async function process(){const raw=st.inbox;if(raw==null)return;st.inbox=null;save();const v=norm(raw);if(st.done||st.stage<0)return;
+ const s=S[st.stage];
+ if(s.pen&&v===s.pen){st.pen+=300;save();tick();bad();await say(['Ay, ay, ay… abrieron el sobre equivocado 🙈','Les descuento 5 minutos. Vuelvan a leer Hechos 1, 15-26 con calma.']);return;}
+ if(s.a.includes(v)){good();st.wrong=0;save();
+  const nx=st.stage+1;st.adv=nx;if(nx===S.length){st.done=Date.now();}save();pills();tick();hintBtn();
+  if(nx<S.length)await say([s.ok]);else await say(['¡¡¡ESPEREN!!! Los llamo 📞']);busy++;lockInput();await advance(nx);busy--;lockInput();}
+ else{st.wrong=(st.wrong||0)+1;save();bad();const el=$('#msgs').lastElementChild;if(el)el.classList.add('bad');
+  const extra=st.wrong>=3&&st.hints&&!st.usedHint[st.stage]?' Si quieren, pídanme una pista 💡':'';await say([WRONG[Math.floor(Math.random()*WRONG.length)]+extra]);}}
+async function advance(nx){if(CALLS[nx]&&!st.calls[nx]){await new Promise(r=>setTimeout(r,900));await new Promise(r=>incoming(CALLS[nx],()=>{st.calls[nx]=1;save();r();}));}
+ if(nx>=S.length){if(!st.log.some(m=>m.f==='fin')){await say(FINAL);add({f:'fin'});}st.adv=null;save();return;}startStage(nx);}
+function finalCard(){const l=left(),used=3-st.hints,sc=Math.max(0,l)/60-used*5-(st.pen/60);const R=sc>=40?['Los Doce originales','Nivel apostólico. El Obispo quiere ficharlos.']:sc>=20?['Discípulos de élite','Rápidos, precisos y con fe.']:sc>=5?['Pescadores con red','Llegaron, que es lo que importa.']:['Todavía con el mate volcado','Lo lograron igual. Como los Doce: imperfectos y enviados.'];return `<small style="letter-spacing:.15em;opacity:.8">INFORME FINAL · ${esc(T()).toUpperCase()}</small><h2>¡ARCHIVO COMPLETO! 🎉</h2><div class="rank"><span>Rango</span><b>${R[0]}</b><small>${R[1]}</small></div><div class="stat"><div><b>${fmt(Math.max(l,0))}</b>${l>=0?'de sobra':'tiempo extra: '+fmt(-l)}</div><div><b>${used}</b>pistas</div><div><b>${Math.round(st.pen/300)}</b>sobres mal</div></div>
+<p>«Reconstruyeron los nombres, las historias y la misión. Pero descubrieron algo más: los Apóstoles no fueron elegidos porque fueran perfectos. La misión no dependía de que fueran perfectos, sino de que aceptaran seguirlo y ser enviados. El archivo termina acá. La misión, no.»</p>
+<b>Para la ronda:</b><ol><li>¿Qué Apóstol conocían mejor?</li><li>¿Cuál tenía una historia que no conocían?</li><li>¿Por qué creen que Jesús eligió personas tan diferentes?</li><li>¿Qué nos dice Pedro sobre la fragilidad humana?</li><li>¿Qué nos enseña Tomás sobre la duda y la fe?</li></ol>
+<p><b>Pregunta final:</b> «Si Jesús eligió a personas imperfectas para continuar su misión, ¿qué significa eso para nosotros hoy?»</p>`;}
+
+/* ===== llamadas ===== */
+let callT=[],callCb=null,callLines=null,declined=0,mouthT=null;
+const clearCall=()=>{callT.forEach(t=>{clearTimeout(t);clearInterval(t)});callT=[];clearInterval(mouthT);};
+function incoming(lines,cb){callLines=lines;callCb=cb;declined=0;clearCall();
+ if(st.started&&!st.pausedAt&&!st.done){st.pausedAt=Date.now();st.callP=1;save();tick();}
+ $('#call').classList.remove('hide');$('#ring').innerHTML=FACE;$('#ring').classList.remove('talk');$('#cName').textContent=P();$('#cSub').textContent='Llamada entrante · Acción Católica';$('#ctime').classList.add('hide');$('#wave').classList.add('hide');$('#caps').innerHTML='';
+ $('#cBtns').innerHTML=`<div class="calbtns"><div><button class="cb no" id="decline" type="button" aria-label="Rechazar">${ICON_NO}</button><span>Rechazar</span></div><div><button class="cb yes" id="accept" type="button" aria-label="Atender">${ICON_YES}</button><span>Atender</span></div></div>`;
+ $('#accept').onclick=accept;$('#decline').onclick=decline;ring(true);try{navigator.vibrate&&navigator.vibrate([500,300,500,300,500])}catch(e){}}
+function accept(){ring(false);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}$('#cBtns').innerHTML='';$('#cSub').textContent='En llamada';const ct=$('#ctime');ct.classList.remove('hide');$('#wave').classList.remove('hide');const t0=Date.now();
+ callT.push(setInterval(()=>{const x=Math.floor((Date.now()-t0)/1000);ct.textContent=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');},500));
+ const rg=$('#ring');rg.classList.add('talk');mouthT=setInterval(()=>rg.classList.toggle('open'),140);
+ let i=0;const caps=$('#caps');const lines=callLines.map(fill);
+ const next=()=>{if(i>=lines.length){clearInterval(mouthT);rg.classList.remove('talk','open');$('#wave').classList.add('hide');beep(480,.35,'sine',.1);beep(480,.35,'sine',.1,.45);caps.innerHTML='<p class="ended">Llamada finalizada</p>';callT.push(setTimeout(endCall,1400));return;}
+  caps.innerHTML=`<p>${esc(lines[i])}</p>`;const d=1500+lines[i].length*45;i++;callT.push(setTimeout(next,d));};next();
+ const sk=document.createElement('button');sk.className='btn ghost callskip';sk.type='button';sk.textContent='Cortar ⏭';sk.onclick=endCall;$('#cBtns').append(sk);}
+function decline(){ring(false);declined++;$('#cSub').textContent='Llamada rechazada';$('#caps').innerHTML=`<p>${esc(['📱 «¿Me cortaste? 😑 Es URGENTE.»','📱 «Chicos, por favor, atiendan 🙏»','📱 «Les voy a llamar hasta que atiendan. Tengo todo el día.»'][Math.min(declined-1,2)])}</p>`;
+ callT.push(setTimeout(()=>{$('#caps').innerHTML='';$('#cSub').textContent='Llamada entrante · Acción Católica';ring(true);},2400));}
+function endCall(){clearCall();ring(false);$('#call').classList.add('hide');if(st.callP){st.pausedMs+=Date.now()-st.pausedAt;st.pausedAt=null;st.callP=0;save();tick();}const cb=callCb;callCb=null;add({f:'s',t:'📞 Llamada de '+P()});cb&&cb();}
+const ICON_NO=`<svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1 0-1.36C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.72c.39.39.39 1.02 0 1.36l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.66-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>`;
+const ICON_YES=`<svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>`;
+function splash(cb){const d=document.createElement('div');d.className='splash';d.innerHTML=`<div><small>ACCIÓN CATÓLICA · PARROQUIA MARÍA AUXILIADORA</small><div class="conf">CONFIDENCIAL</div><h1>EL CÓDIGO<br>DE LOS DOCE</h1><p>Un escape room en 12 expedientes</p></div>`;$('#app').append(d);beep(110,1.2,'sawtooth',.05);beep(165,1.2,'sawtooth',.03,.1);setTimeout(()=>{d.classList.add('out');setTimeout(()=>{d.remove();cb();},600);},3200);}
+function openChat(){$('#setup').classList.add('hide');$('#chat').classList.remove('hide');$('#hName').textContent='Acción Católica 🙏';$('#hSub').textContent=P()+', vos';}
+function begin(){openChat();incoming(CALL,()=>{st.calls[0]=1;if(!st.started){st.started=Date.now();}save();tick();
+ say(['Perdón, se cortó 📶 Les explico rápido:','Ustedes resuelven los desafíos acá en la parroquia y me mandan el resultado por este chat. Si está bien, les mando el siguiente.','Y de vez en cuando los voy a llamar: ¡atiendan! 📞','Tienen 3 pistas con el botón 💡 de abajo. Úsenlas con sabiduría (no como yo con el mate).']).then(()=>startStage(0));});}
+
+/* ===== restaurar ===== */
+function restore(){$('#setup').classList.add('hide');$('#chat').classList.remove('hide');$('#hSub').textContent=P()+', vos';st.log.forEach(m=>$('#msgs').append(Object.assign(bubble(m),{style:'animation:none'})));scroll();pills();hintBtn();tick();
+ const last=st.log[st.log.length-1];if(!st.done&&st.stage>=0&&last&&last.f==='u'){/* nada */}}
+
+/* ===== coordinador ===== */
+function guardian(){const m=$('#modal'),sh=$('#sheet');m.classList.remove('hide');const close=()=>m.classList.add('hide');
+ sh.innerHTML=`<h2>Coordinador</h2><input id="gk" inputmode="numeric" maxlength="4" placeholder="Clave"><div class="err" id="gerr"></div><div class="row"><button class="btn" id="gok" type="button">Entrar</button><button class="btn ghost" id="gx" type="button">Cerrar</button></div>`;
+ const enter=()=>{if($('#gk').value!==st.pin){$('#gerr').textContent='Clave incorrecta.';return;}panel();};$('#gok').onclick=enter;$('#gk').onkeydown=e=>{if(e.key==='Enter')enter()};$('#gx').onclick=close;$('#gk').focus();
+ function panel(){sh.innerHTML=`<h2>Coordinador</h2><p style="margin:0;color:var(--muted)">${esc(T())} · prueba ${Math.min(st.stage+1,12)} de 12 · ${st.hints} pistas</p>
+  <div class="row"><button class="btn ghost" data-t="300" type="button">+5 min</button><button class="btn ghost" data-t="-300" type="button">−5 min</button><button class="btn ghost" id="gp" type="button">${st.pausedAt?'Reanudar':'Pausar'} reloj</button></div>
+  <div class="row"><button class="btn ghost" id="gh" type="button">+1 pista</button><button class="btn ghost" id="gs" type="button" ${st.done||st.stage<0?'disabled':''}>Saltar esta prueba</button></div>
+  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Ver respuestas</summary><table>${S.map((s,i)=>`<tr><td>${i+1}. ${esc(s.n)}</td><td><b>${esc(s.a[0])}</b></td></tr>`).join('')}</table></details>
+  <div class="row"><button class="btn ghost" id="gr" type="button" style="color:var(--red)">Reiniciar juego</button><button class="btn" id="gx" type="button">Cerrar</button></div>`;
+  sh.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.pen-=+b.dataset.t;const l=left();[600,300,0].forEach(s=>{if(l>s)st.warn[s]=0});save();tick();});
+  $('#gp').onclick=()=>{if(st.pausedAt){st.pausedMs+=Date.now()-st.pausedAt;st.pausedAt=null}else if(st.started)st.pausedAt=Date.now();save();tick();panel();};
+  $('#gh').onclick=()=>{st.hints++;st.usedHint[st.stage]=0;save();hintBtn();panel();};
+  $('#gs').onclick=()=>{close();const s=S[st.stage];answer(s.a[0]);};
+  $('#gr').onclick=()=>{sh.innerHTML=`<h2>¿Reiniciar?</h2><p>Se borra todo el avance de este celular.</p><div class="row"><button class="btn" id="gy" type="button" style="background:var(--red)">Sí, reiniciar</button><button class="btn ghost" id="gx" type="button">Cancelar</button></div>`;$('#gy').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload();};$('#gx').onclick=close;};
+  $('#gx').onclick=close;}}
+
+/* ===== eventos ===== */
+$('#fP').value=st.P;$('#fT').value=st.T;$('#fM').value=st.min;$('#fK').value=st.pin;
+$('#start').onclick=()=>{A();st.P=$('#fP').value.trim()||'Padre Alejandro';st.T=$('#fT').value.trim();const m=parseInt($('#fM').value);st.min=m>=10&&m<=300?m:120;const k=$('#fK').value.replace(/\D/g,'');st.pin=k.length===4?k:'1212';save();A();splash(begin);};
+$('#form').onsubmit=e=>{e.preventDefault();const i=$('#inp'),v=i.value.trim();if(!v)return;i.value='';answer(v);};
+$('#hint').onclick=()=>{if(!st.hints||st.usedHint[st.stage]||st.stage<0||st.done)return;st.hints--;st.usedHint[st.stage]=1;save();hintBtn();add({f:'u',t:'💡 Padre, ¿una pista?'});say(['Ahí va 👇',S[st.stage].h]);};
+$('#again').onclick=()=>{if(st.stage<0||st.done)return;add({f:'u',t:'¿Qué teníamos que hacer?'});say(['Repito 🙏',...S[st.stage].m.slice(-2)],{k:'task'});};
+$('#gbtn').onclick=guardian;
+if(st.started){restore();const pend=(st.pend||[]).splice(0);st.pend=[];save();(async()=>{for(const g of pend)await say([g.t],{k:g.k});if(st.adv!=null)await advance(st.adv);if(st.inbox!=null)await process();})();}
+tick();
+}
+</script>
+</body>
+</html>
